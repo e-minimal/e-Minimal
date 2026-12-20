@@ -9,12 +9,14 @@ name: Release e-Minimal
 # draft release with the images. Nothing is public until the draft is published.
 #
 # A pull request that edits this file runs the build and packaging only, so a
-# change here can be checked without making a release.
+# change here can be checked without making a release. A run started by hand
+# (workflow_dispatch) does the same.
 
 on:
   push:
     tags:
       - 'eminimal-v*'
+  workflow_dispatch:
   pull_request:
     paths:
       - '.github/workflows/release-eminimal.yml'
