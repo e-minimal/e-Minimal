@@ -71,7 +71,7 @@ Keep GPIO 33 to 37 free. The PSRAM uses these pins.
 
 ## Install
 
-Get the files from the [Releases](https://github.com/SaiduthE/e-Minimal/releases) page. Use the files for your
+Get the files from the [Releases](https://github.com/e-minimal/e-Minimal/releases) page. Use the files for your
 flash size.
 
 | File | Use |
@@ -117,7 +117,7 @@ esptool --chip esp32s3 write-flash 0x10000 e-minimal-<version>-8mb-update.bin
 You need [PlatformIO](https://platformio.org/) and git.
 
 ```sh
-git clone --recursive https://github.com/SaiduthE/e-Minimal.git
+git clone --recursive https://github.com/e-minimal/e-Minimal.git
 cd e-Minimal
 pio run -e eminimal              # build for 16 MB flash
 pio run -e eminimal -t upload    # build and write over USB
