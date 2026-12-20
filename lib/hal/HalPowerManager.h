@@ -40,7 +40,7 @@ class HalPowerManager {
 
   // Setup wake up GPIO and enter deep sleep
   // Should be called inside main loop() to handle the currentLockMode
-  // timerWakeMs > 0 also wakes after that long (the Dashboard's next due widget).
+  // timerWakeMs > 0 also wakes after that long.
   void startDeepSleep(HalGPIO& gpio, uint32_t timerWakeMs = 0) const;
   // Back to deep sleep after a wake that did not count (a power press too short
   // to verify), keeping the timer wake the last sleep had armed.

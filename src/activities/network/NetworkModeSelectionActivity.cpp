@@ -19,7 +19,6 @@ constexpr StrId menuItems[NetworkModeSelectionActivity::MENU_ITEM_COUNT] = {
 #if FREEINK_CAP_USB_MSC
     StrId::STR_USB_DRIVE,
 #endif
-    StrId::STR_GAME_NIGHT,
 };
 constexpr StrId menuDescs[NetworkModeSelectionActivity::MENU_ITEM_COUNT] = {
     StrId::STR_JOIN_DESC,
@@ -30,7 +29,6 @@ constexpr StrId menuDescs[NetworkModeSelectionActivity::MENU_ITEM_COUNT] = {
 #if FREEINK_CAP_USB_MSC
     StrId::STR_USB_DRIVE_DESC,
 #endif
-    StrId::STR_GAME_NIGHT_DESC,
 };
 constexpr UIIcon menuIcons[NetworkModeSelectionActivity::MENU_ITEM_COUNT] = {
     UIIcon::Wifi,
@@ -41,7 +39,6 @@ constexpr UIIcon menuIcons[NetworkModeSelectionActivity::MENU_ITEM_COUNT] = {
 #if FREEINK_CAP_USB_MSC
     UIIcon::Usb,
 #endif
-    UIIcon::Dice,
 };
 
 // Row order and enum order stop matching as soon as one entry is compiled out,
@@ -55,7 +52,6 @@ constexpr NetworkMode menuModes[NetworkModeSelectionActivity::MENU_ITEM_COUNT] =
 #if FREEINK_CAP_USB_MSC
     NetworkMode::USB_DRIVE,
 #endif
-    NetworkMode::GAME_NIGHT,
 };
 }  // namespace
 

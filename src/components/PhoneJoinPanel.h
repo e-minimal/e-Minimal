@@ -12,7 +12,7 @@ class PhonePortal;
 // two numbered QRs side by side -- join the network, open the page -- with
 // the typed fallback under each, a headline above and a status line below.
 // Every phone feature paints this card so a scan looks the same whether it
-// is Wi-Fi setup, file transfer or a game.
+// is Wi-Fi setup or file transfer.
 namespace PhoneJoinPanel {
 
 struct Content {

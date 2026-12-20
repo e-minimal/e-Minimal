@@ -9,10 +9,10 @@ class DNSServer;
 // The device raises a page and a phone opens it. This owns the Wi-Fi side of
 // that pattern -- the access point, the DNS catch-all that makes joining it
 // enough to land on the page, mDNS, and the two strings a QR needs -- so a
-// feature (Wi-Fi setup, file transfer, a game night, notes) only brings the
+// feature (Wi-Fi setup, file transfer, notes) only brings the
 // page it serves. Paint the join screen with PhoneJoinPanel.
 //
-// Every e-Minimal portal but Game Night raises one network: SHARED_SSID, WPA2
+// Every e-Minimal portal raises one network: SHARED_SSID, WPA2
 // with sharedPassphrase(), generated once and kept, so a phone saves it once
 // and rejoins by itself whichever feature raised it. The join QR carries the
 // passphrase, so a scanned join costs nothing and only the typed fallback

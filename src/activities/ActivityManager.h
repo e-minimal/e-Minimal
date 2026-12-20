@@ -1,6 +1,5 @@
 #pragma once
 
-#include <PartyGames.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/semphr.h>
 #include <freertos/task.h>
@@ -96,27 +95,19 @@ class ActivityManager {
   // goTo... functions are convenient wrapper for replaceActivity()
   void goToFileTransfer();
   void goToUsbDrive();
-  // The Games app's root: the game picker, radio off.
-  void goToGames();
-  // Game Night for one game: raises the hotspot. Leaving it reboots.
-  void goToGameNight(party::GameId game);
-  // The Dashboard app's root: its home page (launch, layout, widget settings).
-  // resumeView: open the tiled dashboard straight away (a wake from a sleep
-  // that left it on screen); timerWake: that wake was the timer for a due widget.
-  void goToDashboard(bool resumeView = false, bool timerWake = false);
   void goToSettings();
   void goToFileBrowser(std::string path = {});
   void goToLibrary();
   void goToBrowser();
   void goToReader(std::string path, bool allowFastInitialRefresh = false);
-  // keepScreen: the sleep leaves the current screen on the glass (the Dashboard).
+  // keepScreen: the sleep leaves the current screen on the glass.
   void goToSleep(bool fromTimeout = false, bool keepScreen = false, bool redraw = false);
   void goToBoot();
   void goToFullScreenMessage(std::string message, EpdFontFamily::Style style = EpdFontFamily::REGULAR);
   void goToCrashReport();
   void goHome(HomeMenuItem initialMenuItem = HomeMenuItem::NONE, bool cleanInitialRefresh = false);
   // Switches to an app's root screen: Reader resumes the book that was open
-  // when the reader was left (else Home), Dashboard, Games opens the picker.
+  // when the reader was left (else Home).
   void goToApp(AppId app);
   // The power menu's app tiles as a root screen, where boot and wake land when
   // the app last used was not the reader. Leaves lastApp alone.
@@ -139,14 +130,6 @@ class ActivityManager {
   bool skipLoopDelay() const;
   // The reader itself is on top (not a menu or popup over it).
   bool currentIsReader() const;
-  // A Dashboard screen is open, on top or under a menu.
-  bool isDashboardActivity() const;
-  // A Dashboard screen itself is on top.
-  bool currentIsDashboard() const;
-  // The tiled dashboard is open, on top or under a view or menu.
-  bool dashboardViewOpen() const;
-  // The soonest timer wake any open screen needs from deep sleep; 0 = none.
-  unsigned long deepSleepWakeInMs() const;
   unsigned long idleWakeInMs() const;
   // No render requested, queued or running.
   bool renderIdle() const { return !requestedUpdate.load() && !renderPending.load(); }

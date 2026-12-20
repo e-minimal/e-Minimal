@@ -25,11 +25,7 @@ From CrossPoint:
 Added by e-Minimal:
 
 - **Display driver:** an IT8951 driver with partial updates and automatic waveform selection.
-- **Five keys:** four keys below the screen and a power key, with a power menu and an app switcher.
-- **Dashboard:** a screen of tiles (date, weather, to-do list, pictures). It updates on a timer and sleeps
-  between updates.
-- **Game Night:** party games (Find the Spy, Code Spies, War Ships and Ludo). The reader is the shared board. Each player uses a phone as a private hand. The
-  players scan a QR code to join. The games do not need the internet.
+- **Five keys:** four keys below the screen and a power key, with a power menu.
 - **Phone setup:** set up Wi-Fi and enter text from a phone. The device has no keyboard.
 - **SD card update:** install a new firmware version from the SD card. The device shows a confirm screen first.
 - **Web access control:** an access code and access levels for the file transfer pages.
@@ -165,7 +161,7 @@ The device has five keys: four keys below the screen and a **Power** key. From l
 | Select | Open the item. In the reader, open the reader menu. |
 | Hold Select | Open more options for the item. In the reader, do the **Hold Select Action** (highlight, dictionary or bookmark). |
 | Back | Go back one level. In the reader, go to Home. |
-| Hold Power (approximately 0.7 s) | Open the **Quick Menu**: Reader, Dashboard, Games, Sleep, Go Home, Refresh Screen. |
+| Hold Power (approximately 0.7 s) | Open the **Quick Menu**: Reader, Sleep, Global Settings, Refresh Screen. |
 | Hold Power (approximately 1 s) while the device sleeps | Wake the device. |
 | Power + Down | Take a screenshot. |
 | Hold Up, then press Power | Start recovery mode (update from the SD card). |
@@ -190,7 +186,6 @@ The device makes these folders on the SD card when they are missing:
 |---|---|
 | `/Books`, `/Manga` | Books (the library finds books in all folders) |
 | `/sleep` | Pictures for the sleep screen |
-| `/carousel` | Pictures for the dashboard Image tile |
 | `/fonts` | Extra fonts |
 | `/dictionaries` | StarDict dictionaries |
 | `/screenshots` | Screenshots |
@@ -205,8 +200,8 @@ The device keeps its settings and state in `/.crosspoint/` and `/.e-minimal/`.
 4. Scan the second QR code, or type the address on the screen.
 5. If the page asks for a code, type the 6-digit code from the device screen.
 
-The web page lets you upload, download, move and delete files. It also has pages for settings, fonts,
-dictionaries and the dashboard. You can also use WebDAV. Turn it on in **Global Settings > Display & System >
+The web page lets you upload, download, move and delete files. It also has pages for settings, fonts
+and dictionaries. You can also use WebDAV. Turn it on in **Global Settings > Display & System >
 Security > WebDAV**.
 
 Security settings (**Global Settings > Display & System > Security**):
@@ -214,48 +209,6 @@ Security settings (**Global Settings > Display & System > Security**):
 - **Web Access Code:** a phone without the QR code must type a 6-digit code.
 - **Phone Access:** Full, Upload Only or Read Only.
 - **Auto-stop File Transfer:** stop the file transfer after a time with no use.
-
-### Dashboard
-
-1. Open **Dashboard** from the Quick Menu.
-2. Select **Launch Dashboard** to show the tiles.
-3. Use Up and Down to move between tiles. Select opens a tile on the full screen.
-
-The tiles are:
-
-- **Weather:** the forecast from Open-Meteo. The device gets it over a saved Wi-Fi network each day at
-  approximately 05:00. Save a network one time in File Transfer.
-- **To-do:** a list of up to 50 tasks. Select a task to mark it done.
-- **Image:** the pictures in `/carousel` (JPEG, PNG or BMP). The device shows a new picture each 30 minutes.
-- **Date:** the day and the month. The first weather update sets the clock. The board has no clock chip.
-
-To change layouts, widgets and the orientation, select **Change Layout** or **Widgets**. Then scan the QR code to
-open the web page. Between updates, the device goes into light sleep. The screen keeps the picture.
-
-### Game Night
-
-The device is the shared board. Each player uses a phone. The games do not use the internet.
-
-1. Open **Games** from the Quick Menu.
-2. Select a game. The device starts the `eMinimal Games` network.
-3. Each player scans the first QR code to join the network. Then the game page opens. If it does not open,
-   scan the second QR code.
-4. The first player to join is the host. The host starts the game on the phone, or you push Select on the device.
-
-| Game | Players | Summary |
-|---|---|---|
-| Find the Spy | 3 to 8 | All players get the same word, but the spy gets a different word. Players describe their word, then vote. |
-| Code Spies | 4 to 8 | Two teams. A spymaster gives a one-word clue. The team finds its agents on a board of 25 words. |
-| War Ships | 2 | Each player places five ships on a 10 x 10 grid. Then the players shoot in turns. |
-| Ludo | 2 to 4 | Each player moves four tokens around the board to home. Roll a six to start a token. |
-
-Device keys in a game:
-
-- **Select:** start the game, go to the next step, or deal again.
-- **Back:** open the menu (Resume, End the round, Leave Game Night).
-- **Up / Down in the lobby:** add or remove a test player. A test player lets one person try a game alone.
-
-If a phone loses its seat, open the page again and select **Rejoin as <name>**.
 
 ### Dictionary
 
@@ -294,17 +247,17 @@ For fonts and font tools, refer to the
 ## Known limits
 
 - The firmware images are not signed. The confirm screen and the SHA-256 are the only checks.
-- The firmware does not verify HTTPS certificates (weather, OPDS and font downloads).
+- The firmware does not verify HTTPS certificates (OPDS and font downloads).
 - Saved passwords on the SD card are obfuscated, not encrypted. Keep the SD card safe.
 - **Check for Updates** is not available. Use the SD card or USB to update.
-- The board has no clock chip. The date is correct only after the first weather update.
+- The board has no clock chip.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
 | `src/` | The application: activities (screens), stores, network servers |
-| `lib/` | Libraries: EPUB engine, renderer, fonts, HAL, party-game engines |
+| `lib/` | Libraries: EPUB engine, renderer, fonts, HAL |
 | `freeink-sdk/` | Submodule: display, input, storage and board support (a fork of FreeInk SDK) |
 | `scripts/` | Build-time generators (web pages, fonts, translations) |
 | `test/` | Host unit tests |

@@ -13,7 +13,8 @@ The fork is not affiliated with or endorsed by the CrossPoint Reader project, Xt
 
 | Part | Where | Status |
 |---|---|---|
-| Firmware, including the dashboard and the party games | this repository | Open source, MIT |
+| Reader firmware | this repository | Open source, MIT |
+| Dashboard, party games and the Convert tool | not in this repository | Not published |
 | Display and board support SDK | `freeink-sdk/` submodule (a fork of FreeInk SDK) | Open source, MIT; see `freeink-sdk/NOTICE` |
 | Circuit board design, case design, review material, bench notes and companion tools | not in this repository | Not published |
 
@@ -26,18 +27,8 @@ The licences below are those stated by each project. Check the component itself 
 | Expat | `lib/expat` | MIT |
 | miniz | `lib/miniz` | MIT |
 | uzlib | `lib/uzlib` | zlib |
-| pdf.js (Mozilla Foundation) | `src/network/html/js/pdf.min.js`, `pdf.worker.min.js` | Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0) |
 | Lucide icons, rasterised | `src/components/icons/` | ISC (https://lucide.dev/license) |
 | Noto Sans, Noto Serif, OpenDyslexic | `lib/EpdFont/builtinFonts/` | SIL Open Font License 1.1 (`OFL.txt` beside the sources) |
 | Ubuntu font | `lib/EpdFont/builtinFonts/` | Ubuntu Font Licence 1.0 (`UFL.txt` beside the sources) |
 | FreeInk SDK and the libraries it bundles | `freeink-sdk/` | MIT and others; see `freeink-sdk/NOTICE` |
 | Libraries fetched by PlatformIO | `platformio.ini` (`lib_deps`) | each under its own licence |
-
-## Game names
-
-The party games implement well-known game mechanics under their own names: Find the Spy, Code Spies, War Ships
-and Ludo. Some source file names and code identifiers still use older working names. Players do not see them.
-The games are not affiliated with the owners of any other game.
-
-The word lists for Code Spies and Find the Spy (`lib/PartyGames/WordBank.cpp`) were written for this project and
-are under its MIT licence.

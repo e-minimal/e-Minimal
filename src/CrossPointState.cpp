@@ -55,10 +55,7 @@ void CrossPointState::toJson(JsonDocument& doc) const {
   doc["showBootScreen"] = showBootScreen;
   doc["lastApp"] = static_cast<uint8_t>(lastApp);
   doc["resumeBookOnReturn"] = resumeBookOnReturn;
-  doc["lastSleepFromDashboard"] = lastSleepFromDashboard;
-  doc["dashboardViewOpen"] = dashboardViewOpen;
-  doc["carouselIndex"] = carouselIndex;
-  doc["dashboardPortalMode"] = dashboardPortalMode;
+  doc["portalMode"] = portalMode;
 }
 
 bool CrossPointState::fromJson(JsonVariantConst doc) {
@@ -96,12 +93,8 @@ bool CrossPointState::fromJson(JsonVariantConst doc) {
   readerActivityLoadCount = doc["readerActivityLoadCount"] | static_cast<uint8_t>(0);
   lastSleepFromReader = doc["lastSleepFromReader"] | false;
   showBootScreen = doc["showBootScreen"] | true;
-  const uint8_t app = doc["lastApp"] | static_cast<uint8_t>(0);
-  lastApp = app <= static_cast<uint8_t>(AppId::GAMES) ? static_cast<AppId>(app) : AppId::READER;
+  lastApp = AppId::READER;
   resumeBookOnReturn = doc["resumeBookOnReturn"] | false;
-  lastSleepFromDashboard = doc["lastSleepFromDashboard"] | false;
-  dashboardViewOpen = doc["dashboardViewOpen"] | false;
-  carouselIndex = doc["carouselIndex"] | static_cast<uint16_t>(0);
-  dashboardPortalMode = (doc["dashboardPortalMode"] | static_cast<uint8_t>(0)) == 1 ? 1 : 0;
+  portalMode = (doc["portalMode"] | static_cast<uint8_t>(0)) == 1 ? 1 : 0;
   return true;
 }

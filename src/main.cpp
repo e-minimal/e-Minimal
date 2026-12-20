@@ -345,21 +345,9 @@ void enterDeepSleep(bool fromTimeout = false) {
   HalPowerManager::Lock powerLock;     // Ensure we are at normal CPU frequency for sleep preparation
   HalPowerManager::clearUsbBounces();  // a sleep the user chose watches the USB line afresh
   APP_STATE.lastSleepFromReader = activityManager.isReaderActivity();
-#if FREEINK_DEVICE_EMINIMAL
-  // The Dashboard sleeps with its own screen on the glass instead of the sleep
-  // screen, and wakes on a timer when one of its widgets is due. Both read
-  // before goToSleep() closes its screens.
-  const bool fromDashboard = activityManager.isDashboardActivity();
-  const unsigned long timerWakeMs = fromDashboard ? activityManager.deepSleepWakeInMs() : 0;
-  APP_STATE.dashboardViewOpen = fromDashboard && activityManager.dashboardViewOpen();
-#else
-  constexpr bool fromDashboard = false;
   constexpr unsigned long timerWakeMs = 0;
-#endif
-  APP_STATE.lastSleepFromDashboard = fromDashboard;
 
   const bool isQuickResumeSleep =
-      !fromDashboard &&
       (SETTINGS.sleepScreen == CrossPointSettings::SLEEP_SCREEN_MODE::QUICK_RESUME ||
        (fromTimeout &&
         SETTINGS.quickResumeSleepScreen == CrossPointSettings::QUICK_RESUME_SLEEP_SCREEN::QUICK_RESUME_AFTER_TIMEOUT));
@@ -372,7 +360,7 @@ void enterDeepSleep(bool fromTimeout = false) {
   // Commit to sleeping before goToSleep() runs the outgoing activity's onExit():
   // a WiFi activity would otherwise silentRestart() here and reboot instead.
   deepSleepInProgress = true;
-  activityManager.goToSleep(fromTimeout, /*keepScreen=*/fromDashboard);
+  activityManager.goToSleep(fromTimeout);
 
   if (isQuickResumeSleep) {
     saveSleepFrameBuffer();
@@ -483,20 +471,19 @@ static void sleepAfterChargeWake(const bool displayStarted = true) {
     HalPowerManager::requestWake();
   }
   // A cable moved meanwhile no longer matches the glass, and wakes this sleep at once.
-  powerManager.resumeDeepSleep(gpio);  // a Dashboard sleep keeps its own timer wake
+  powerManager.resumeDeepSleep(gpio);
 }
 
 // A deep sleep wakes when the USB-detect line stops matching the charging badge
 // on the glass (ext0) and, while the badge is up, on its timer. None of these
 // is the user waking it: show or refresh the badge over the kept glass, or
 // redraw the sleep screen once the cable is out, and sleep again. A key pressed
-// meanwhile hands over to an ordinary wake. Returns true when the sleep was the
-// Dashboard's and the cable is out: its timer-wake repaint does that.
-static bool handleChargeWake() {
-  if (esp_reset_reason() != ESP_RST_DEEPSLEEP) return false;
+// meanwhile hands over to an ordinary wake.
+static void handleChargeWake() {
+  if (esp_reset_reason() != ESP_RST_DEEPSLEEP) return;
   const esp_sleep_wakeup_cause_t cause = esp_sleep_get_wakeup_cause();
   const bool edge = cause == ESP_SLEEP_WAKEUP_EXT0;
-  if (!edge && !(cause == ESP_SLEEP_WAKEUP_TIMER && HalPowerManager::chargeTickArmed())) return false;
+  if (!edge && !(cause == ESP_SLEEP_WAKEUP_TIMER && HalPowerManager::chargeTickArmed())) return;
 
   noteChargeWakeKey();
   delay(CHARGE_WAKE_DEBOUNCE_MS);  // a cable going in or out bounces
@@ -523,7 +510,6 @@ static bool handleChargeWake() {
 
   LOG_INF("MAIN", "USB out: the sleep screen again");
   HalPowerManager::setBadgeOnGlass(false);
-  if (APP_STATE.lastSleepFromDashboard) return true;
   display.keepGlassOnNextBegin();
   setupDisplayAndFonts(true);
   if (charge_badge::restoreWindow(renderer, display)) {
@@ -538,7 +524,6 @@ static bool handleChargeWake() {
     sleepAfterChargeWake(/*displayStarted=*/false);  // the panel is already asleep
   }
   sleepAfterChargeWake();
-  return false;
 }
 #endif
 
@@ -617,11 +602,7 @@ void setup() {
 
   APP_STATE.loadFromFile();
   const bool isSleepWake = wakeupReason == HalGPIO::WakeupReason::PowerButton;
-  // Woken (a key, or its timer for a due widget) from a sleep that left a
-  // Dashboard screen on the glass: back to it, painted over the kept frame.
-  const bool isDashboardWake = esp_reset_reason() == ESP_RST_DEEPSLEEP && APP_STATE.lastSleepFromDashboard;
-  const bool isDashboardTimerWake = isDashboardWake && esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_TIMER;
-  const bool isPersistedSleepWake = (isSleepWake || isDashboardWake) && !APP_STATE.showBootScreen;
+  const bool isPersistedSleepWake = isSleepWake && !APP_STATE.showBootScreen;
 
   if (recoveryFirmwareMode) {
     LOG_INF("MAIN", "Recovery firmware mode (%s + POWER held at boot)",
@@ -643,8 +624,6 @@ void setup() {
   RECENT_BOOKS.loadFromFile();
   I18N.setLanguage(static_cast<Language>(SETTINGS.language));
   // A fresh card gets the standard folders (books, manga, pictures, fonts...).
-  // After the language is set: this first loads the Dashboard settings, whose
-  // starting layouts take their names from I18N.
   card_folders::ensure();
 #if !FREEINK_NO_KOSYNC
   KOREADER_STORE.loadFromFile();
@@ -662,9 +641,7 @@ void setup() {
   Frontlight.begin(SETTINGS.frontlightBrightness, SETTINGS.frontlightWarmth, restoreLightOn);
 
 #if FREEINK_DEVICE_EMINIMAL
-  const bool chargeDashboardRepaint = handleChargeWake();
-#else
-  constexpr bool chargeDashboardRepaint = false;
+  handleChargeWake();
 #endif
 
   switch (wakeupReason) {
@@ -674,7 +651,7 @@ void setup() {
       if (!wakeHoldVerified && SETTINGS.shortPwrBtn != CrossPointSettings::SHORT_PWRBTN::SLEEP) {
         LOG_DBG("MAIN", "Power-button wake not held through verification, sleeping");
         Storage.prepareForDeepSleep();
-        powerManager.resumeDeepSleep(gpio);  // a Dashboard sleep keeps its timer wake
+        powerManager.resumeDeepSleep(gpio);
       }
       wakePowerReleasePending = true;
       break;
@@ -717,7 +694,6 @@ void setup() {
   bool allowFastInitialReaderRefresh = false;
   bool needsWakeRefresh = false;
 
-  if (isDashboardWake) display.keepGlassOnNextBegin();
   setupDisplayAndFonts(resume != BootResume::Splash);
   ui_orientation::apply(renderer);
 
@@ -776,24 +752,11 @@ void setup() {
   } else if (resume == BootResume::Silent && snapshotTarget == SILENT_REBOOT_TARGET_SETTINGS) {
     // Back out of the WiFi rows and the user is where they left off, not on Home.
     activityManager.goToSettings();
-  } else if (resume == BootResume::Silent && APP_STATE.lastApp == AppId::DASHBOARD) {
-    // A WiFi screen's exit restarted to shed its heap (Game Night switching to
-    // the Dashboard): land on the dashboard.
-    activityManager.goToDashboard();
-  } else if (resume == BootResume::Silent && APP_STATE.lastApp == AppId::GAMES) {
-    // Back out of a Game Night lobby: its exit restarted, the picker is next.
-    activityManager.goToGames();
   } else if (resume == BootResume::Silent) {
     // target == home (or reader with no open book): land on home — don't fall
     // through to the sleep-wake "resume reader" logic, which fires on stale
     // openEpubPath + lastSleepFromReader from a prior session.
     activityManager.goHome();
-  } else if (isDashboardWake && !backHeldAtBoot) {
-    activityManager.goToDashboard(APP_STATE.dashboardViewOpen, isDashboardTimerWake || chargeDashboardRepaint);
-  } else if (APP_STATE.lastApp != AppId::READER && !backHeldAtBoot) {
-    // Last in the Dashboard or Games: offer the apps rather than reopen one
-    // unasked (Games would bring its hotspot up). Back held is the way to Home.
-    activityManager.goToAppLauncher(needsWakeRefresh);
   } else if (APP_STATE.openEpubPath.empty() || !APP_STATE.lastSleepFromReader || backHeldAtBoot ||
              APP_STATE.readerActivityLoadCount > 0) {
     // Boot to home screen if no book is open, last sleep was not from reader, back button is held, or reader activity
@@ -831,15 +794,14 @@ void setup() {
 #if FREEINK_DEVICE_EMINIMAL
 // Between page turns the reader light-sleeps: the ESP stops, the parked IT8951
 // keeps the page on the glass, and a key wakes it in a few ms. The press is
-// polled after the wake, so that key still turns the page. The Dashboard's menus
-// do the same (its timed screens and to-do list run their own standby). Only
-// with such a screen itself on top and nothing left for the loop or the render
+// polled after the wake, so that key still turns the page. Only with the
+// reader itself on top and nothing left for the loop or the render
 // task; never with a USB host (a light sleep drops the console), WiFi up or a
 // Meter window running. Returns false, without sleeping, when any of that does
 // not hold.
 bool idleLightSleep(unsigned long sleepTimeoutMs, unsigned long idleMs) {
   constexpr unsigned long MIN_SLEEP_MS = 50;  // shorter waits stay in the 50 ms idle slices
-  if (!(activityManager.currentIsReader() || activityManager.currentIsDashboard()) ||
+  if (!activityManager.currentIsReader() ||
       activityManager.preventAutoSleep() || !activityManager.renderIdle() || RenderLock::peek() ||
       gpio.rawInputActive() || gpio.isUsbConnected() || logSerial || WiFi.getMode() != WIFI_MODE_NULL ||
       power_probe::windowRunning()) {

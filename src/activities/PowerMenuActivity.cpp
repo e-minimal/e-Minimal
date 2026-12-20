@@ -29,8 +29,6 @@ struct AppTile {
 
 constexpr AppTile APP_TILES[PowerMenuActivity::APP_COUNT] = {
     {AppId::READER, StrId::STR_APP_READER, ReaderAppIcon96},
-    {AppId::DASHBOARD, StrId::STR_APP_DASHBOARD, DashboardAppIcon96},
-    {AppId::GAMES, StrId::STR_APP_GAMES, GamesAppIcon96},
 };
 
 constexpr int ICON_SIZE = 96;
@@ -67,7 +65,7 @@ const char* PowerMenuActivity::headerTitle() const {
 }
 
 void PowerMenuActivity::onBackButton() {
-  // The launcher is a root screen, like the Dashboard.
+  // The launcher is a root screen.
   if (mode == Mode::POWER_MENU) finish();
 }
 

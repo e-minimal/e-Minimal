@@ -253,15 +253,6 @@ class CrossPointSettings : public PersistableStore<CrossPointSettings> {
     QUICK_RESUME_SLEEP_SCREEN_COUNT
   };
 
-  // Which way the launched dashboard is turned: landscape with the keys on one
-  // side or the other, or portrait like the rest of the UI.
-  enum DASHBOARD_ORIENTATION {
-    DASHBOARD_LANDSCAPE_CW = 0,
-    DASHBOARD_LANDSCAPE_CCW = 1,
-    DASHBOARD_PORTRAIT = 2,
-    DASHBOARD_ORIENTATION_COUNT
-  };
-
   // e-Minimal's charging badge over the sleep screen (util/ChargeBadge.cpp).
   enum CHARGE_BADGE_POSITION {
     BADGE_CENTRE = 0,
@@ -459,7 +450,6 @@ class CrossPointSettings : public PersistableStore<CrossPointSettings> {
   uint8_t textEntryMethod = TEXT_ENTRY_ASK;
   // Quick Resume: keep current content visible with moon icon instead of showing a static sleep screen.
   uint8_t quickResumeSleepScreen = QUICK_RESUME_NEVER;
-  uint8_t dashboardOrientation = DASHBOARD_LANDSCAPE_CW;
   // Charging badge (e-Minimal): shown on the sleep screen while on the charger.
   uint8_t chargeBadgeEnabled = 1;
   uint8_t chargeBadgeInverted = 0;  // 1 = white on black

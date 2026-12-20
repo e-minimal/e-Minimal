@@ -33,7 +33,7 @@
   'use strict';
   var d = document, body = d.body;
   var page = body.getAttribute('data-page') || '';
-  // A sub-page (Pictures) lights its parent's drawer link.
+  // A sub-page lights its parent's drawer link.
   var nav = body.getAttribute('data-nav') || page;
   var title = body.getAttribute('data-title') || 'e-Minimal';
   var $ = function (id) { return d.getElementById(id); };
@@ -59,9 +59,7 @@
       '<a class="brand" href="/">e-Minimal</a>' +
       '<a href="/" data-page="home">Home</a>' +
       '<a href="/files" data-page="files">Files</a>' +
-      '<a href="/convert" data-page="convert">Convert</a>' +
       '<a href="/settings" data-page="settings">Settings</a>' +
-      '<a href="/dashboards" data-page="dashboards">Dashboards</a>' +
       '<a href="/fonts" data-page="fonts">Fonts</a>' +
       '<a href="/dictionaries" data-page="dictionaries">Dictionaries</a>' +
       '<div class="drawer-foot" id="drawerFoot"></div>' +
@@ -623,7 +621,7 @@
     });
   }
 
-  /* Book details table for a batch of files (Files upload, Convert "Send to reader").
+  /* Book details table for a batch of files (Files upload).
      Rows are plain objects: {fileName, title, author, series, seriesIndex, genre, status, titleChanged}. */
   var SERIES_NUM = /^([1-5]?\d{1,2}|600)(\.\d{1,2})?$/;  // the reader keeps 0-600
   var MATCHED = 0.85, WEAK = 0.4, FETCH_GAP = 400;

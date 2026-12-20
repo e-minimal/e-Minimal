@@ -10,7 +10,7 @@
 #include "CrossPointSettings.h"
 #include "I18nKeys.h"
 #include "MappedInputManager.h"
-#include "activities/dashboard/DashboardPortalActivity.h"
+#include "activities/settings/DictionaryPortalActivity.h"
 #include "activities/util/ConfirmationActivity.h"
 #include "activities/util/TextEntryActivity.h"
 #include "components/UITheme.h"
@@ -290,8 +290,7 @@ void ManageDictionariesActivity::applyDelete(const int index) {
 }
 
 void ManageDictionariesActivity::openPortal() {
-  auto portal =
-      makeUniqueNoThrow<DashboardPortalActivity>(renderer, mappedInput, DashboardPortalActivity::Section::Dictionaries);
+  auto portal = makeUniqueNoThrow<DictionaryPortalActivity>(renderer, mappedInput);
   if (!portal) {
     LOG_ERR("MDICT", "OOM: dictionaries portal");
     return;
