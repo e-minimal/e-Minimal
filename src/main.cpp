@@ -801,10 +801,9 @@ void setup() {
 // not hold.
 bool idleLightSleep(unsigned long sleepTimeoutMs, unsigned long idleMs) {
   constexpr unsigned long MIN_SLEEP_MS = 50;  // shorter waits stay in the 50 ms idle slices
-  if (!activityManager.currentIsReader() ||
-      activityManager.preventAutoSleep() || !activityManager.renderIdle() || RenderLock::peek() ||
-      gpio.rawInputActive() || gpio.isUsbConnected() || logSerial || WiFi.getMode() != WIFI_MODE_NULL ||
-      power_probe::windowRunning()) {
+  if (!activityManager.currentIsReader() || activityManager.preventAutoSleep() || !activityManager.renderIdle() ||
+      RenderLock::peek() || gpio.rawInputActive() || gpio.isUsbConnected() || logSerial ||
+      WiFi.getMode() != WIFI_MODE_NULL || power_probe::windowRunning()) {
     return false;
   }
   // Until a key, the reader's own next timer, or the auto-sleep deadline so deep

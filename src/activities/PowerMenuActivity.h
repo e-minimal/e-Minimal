@@ -5,11 +5,10 @@
 
 // The power button's long-press menu (eMinimal 7.8). ActivityManager::openPowerMenu()
 // pushes it over whatever is on screen. The app tile (Reader) sits above the
-// rows; Up/Down walk one ring through the tiles and then the rows. A tile switches to that app, or just closes the menu when that app
-// is already open. Rows: Sleep, Global Settings (the device-wide settings,
-// pushed on top of this menu) and Refresh Screen. Refresh acts on the screen
-// underneath, so it returns a MenuResult for openPowerMenu()'s handler to apply
-// after the pop, before that screen repaints. Back closes it.
+// rows; Up/Down walk one ring through the tiles and then the rows. A tile switches to that app, or just closes the menu
+// when that app is already open. Rows: Sleep, Global Settings (the device-wide settings, pushed on top of this menu)
+// and Refresh Screen. Refresh acts on the screen underneath, so it returns a MenuResult for openPowerMenu()'s handler
+// to apply after the pop, before that screen repaints. Back closes it.
 //
 // Mode::LAUNCHER is the same page as a root screen. Nothing is open underneath, so
 // every tile switches, Refresh repaints the launcher itself, Back does nothing,

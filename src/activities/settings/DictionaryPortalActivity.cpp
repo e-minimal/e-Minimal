@@ -40,9 +40,7 @@ DictionaryPortalActivity::DictionaryPortalActivity(GfxRenderer& renderer, Mapped
 
 DictionaryPortalActivity::~DictionaryPortalActivity() = default;
 
-const char* DictionaryPortalActivity::title() const {
-  return tr(STR_DICTIONARY);
-}
+const char* DictionaryPortalActivity::title() const { return tr(STR_DICTIONARY); }
 
 bool DictionaryPortalActivity::skipLoopDelay() { return webServer && webServer->isRunning(); }
 
@@ -315,8 +313,8 @@ void DictionaryPortalActivity::render(RenderLock&&) {
       break;
     }
     case Phase::Error:
-      UITheme::drawCenteredWrappedText(
-          renderer, bounds, UI_12_FONT_ID, tr(STR_DICT_PORTAL_ERROR), 3, true, EpdFontFamily::BOLD);
+      UITheme::drawCenteredWrappedText(renderer, bounds, UI_12_FONT_ID, tr(STR_DICT_PORTAL_ERROR), 3, true,
+                                       EpdFontFamily::BOLD);
       break;
     case Phase::Starting:
     default:
