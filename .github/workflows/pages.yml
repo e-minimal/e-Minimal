@@ -2,6 +2,7 @@ name: Website
 
 # Publishes the site/ folder to GitHub Pages.
 # One-time setup: Settings > Pages > Build and deployment > Source: GitHub Actions.
+# A push that changes site/ or this file deploys the site. Actions > Website > Run workflow deploys it by hand.
 
 on:
   push:
