@@ -7,7 +7,7 @@
 
 // The top-level apps the power menu switches between. The one last opened is
 // the one the device boots or wakes into.
-enum class AppId : uint8_t { READER = 0, DASHBOARD = 1, GAMES = 2 };
+enum class AppId : uint8_t { READER = 0 };
 
 class CrossPointState : public PersistableStore<CrossPointState> {
   CrossPointState() = default;
@@ -26,21 +26,14 @@ class CrossPointState : public PersistableStore<CrossPointState> {
   uint8_t recentOverlaySleepFill = 0;
   uint8_t readerActivityLoadCount = 0;
   bool lastSleepFromReader = false;
-  // The last sleep left a Dashboard screen on the glass: any wake goes back to
-  // it. dashboardViewOpen: it was the tiled dashboard (or a view over it), not
-  // the Dashboard's menu.
-  bool lastSleepFromDashboard = false;
-  bool dashboardViewOpen = false;
   bool showBootScreen = true;
   AppId lastApp = AppId::READER;
   // Set when the reader app is left for another app: whether a book was on
   // screen, so switching back resumes it instead of opening Home.
   bool resumeBookOnReturn = false;
-  // The dashboard Image widget's position in its folder's sorted file list.
-  uint16_t carouselIndex = 0;
-  // The Dashboard portal's last network choice: 0 Join a Network, 1 Create
+  // The phone portal's last network choice: 0 Join a Network, 1 Create
   // Hotspot. Pre-selected the next time the portal opens.
-  uint8_t dashboardPortalMode = 0;
+  uint8_t portalMode = 0;
 
   static const char* getFilePath() { return "/.e-minimal/state.json"; }
   void toJson(JsonDocument& doc) const;

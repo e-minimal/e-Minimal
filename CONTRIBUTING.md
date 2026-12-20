@@ -1,11 +1,11 @@
 # Contributing to e-Minimal firmware
 
-Contributions are welcome: bug reports, fixes, new dashboard tiles, new games, documentation.
+Contributions are welcome: bug reports, fixes, documentation.
 
 ## Where a change belongs
 
-- **Specific to e-Minimal** (the IT8951 display, the five-key controls, dashboard, Game Night, phone setup,
-  firmware update from the SD card): here.
+- **Specific to e-Minimal** (the IT8951 display, the five-key controls, phone setup, firmware update from the
+  SD card): here.
 - **General reader behaviour** (EPUB rendering, fonts, library, file transfer): consider sending it to
   [CrossPoint Reader](https://github.com/crosspoint-reader/crosspoint-reader) first. The fix then reaches
   more devices, and this fork picks it up from upstream.
@@ -16,8 +16,8 @@ Contributions are welcome: bug reports, fixes, new dashboard tiles, new games, d
 ## Getting set up
 
 1. Read the [README](README.md) for the hardware and the build commands. You can develop on an
-   ESP32-S3-DevKitC-1 (N16R8) wired to an IT8951 display board. Logic that does not touch hardware (game
-   engines, parsers, stores) is covered by host unit tests and needs no device.
+   ESP32-S3-DevKitC-1 (N16R8) wired to an IT8951 display board. Logic that does not touch hardware (parsers,
+   stores) is covered by host unit tests and needs no device.
 2. Read the coding rules below.
 
 ## Making a change

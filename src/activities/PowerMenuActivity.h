@@ -4,16 +4,13 @@
 #include "activities/UiListActivity.h"
 
 // The power button's long-press menu (eMinimal 7.8). ActivityManager::openPowerMenu()
-// pushes it over whatever is on screen. Three app tiles (Reader, Dashboard,
-// Games) sit above the rows; Up/Down walk one ring through the tiles and then
-// the rows. A tile switches to that app, or just closes the menu when that app
-// is already open. Rows: Sleep, Global Settings (the device-wide settings,
-// pushed on top of this menu) and Refresh Screen. Refresh acts on the screen
-// underneath, so it returns a MenuResult for openPowerMenu()'s handler to apply
-// after the pop, before that screen repaints. Back closes it.
+// pushes it over whatever is on screen. The app tile (Reader) sits above the
+// rows; Up/Down walk one ring through the tiles and then the rows. A tile switches to that app, or just closes the menu
+// when that app is already open. Rows: Sleep, Global Settings (the device-wide settings, pushed on top of this menu)
+// and Refresh Screen. Refresh acts on the screen underneath, so it returns a MenuResult for openPowerMenu()'s handler
+// to apply after the pop, before that screen repaints. Back closes it.
 //
-// Mode::LAUNCHER is the same page as a root screen: boot and wake show it
-// instead of reopening the Dashboard or Games. Nothing is open underneath, so
+// Mode::LAUNCHER is the same page as a root screen. Nothing is open underneath, so
 // every tile switches, Refresh repaints the launcher itself, Back does nothing,
 // and the cursor starts on the app last used. It keeps the "PowerMenu" name so
 // a Power hold does not stack the menu on top of it.
@@ -22,7 +19,7 @@ class PowerMenuActivity final : public UiListActivity {
   enum class Action { SLEEP, GLOBAL_SETTINGS, REFRESH_SCREEN };
   enum class Mode : uint8_t { POWER_MENU, LAUNCHER };
   static constexpr int MENU_ITEM_COUNT = 3;
-  static constexpr int APP_COUNT = 3;
+  static constexpr int APP_COUNT = 1;
 
   explicit PowerMenuActivity(GfxRenderer& renderer, MappedInputManager& mappedInput, Mode mode = Mode::POWER_MENU,
                              bool cleanInitialRefresh = false);

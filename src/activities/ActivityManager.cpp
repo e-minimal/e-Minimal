@@ -16,9 +16,6 @@
 #include "boot_sleep/BootActivity.h"
 #include "boot_sleep/SleepActivity.h"
 #include "browser/OpdsBookBrowserActivity.h"
-#include "dashboard/DashboardHomeActivity.h"
-#include "games/GameNightActivity.h"
-#include "games/GamesActivity.h"
 #include "home/CrashActivity.h"
 #include "home/FileBrowserActivity.h"
 #include "home/HomeActivity.h"
@@ -242,36 +239,6 @@ void ActivityManager::goToFileTransfer() {
   replaceActivity(std::make_unique<CrossPointWebServerActivity>(renderer, mappedInput));
 }
 
-void ActivityManager::goToGames() {
-  auto activity = makeUniqueNoThrow<GamesActivity>(renderer, mappedInput);
-  if (!activity) {
-    LOG_ERR("ACT", "OOM: games activity");
-    return;
-  }
-  noteApp(AppId::GAMES);
-  replaceActivity(std::move(activity));
-}
-
-void ActivityManager::goToGameNight(const party::GameId game) {
-  auto activity = makeUniqueNoThrow<GameNightActivity>(renderer, mappedInput, game);
-  if (!activity) {
-    LOG_ERR("ACT", "OOM: Game Night activity");
-    return;
-  }
-  noteApp(AppId::GAMES);
-  replaceActivity(std::move(activity));
-}
-
-void ActivityManager::goToDashboard(const bool resumeView, const bool timerWake) {
-  auto activity = makeUniqueNoThrow<DashboardHomeActivity>(renderer, mappedInput, resumeView, timerWake);
-  if (!activity) {
-    LOG_ERR("ACT", "OOM: dashboard activity");
-    return;
-  }
-  noteApp(AppId::DASHBOARD);
-  replaceActivity(std::move(activity));
-}
-
 void ActivityManager::goToApp(const AppId app) {
   switch (app) {
     case AppId::READER:
@@ -280,12 +247,6 @@ void ActivityManager::goToApp(const AppId app) {
       } else {
         goHome();
       }
-      return;
-    case AppId::DASHBOARD:
-      goToDashboard();
-      return;
-    case AppId::GAMES:
-      goToGames();
       return;
   }
 }
@@ -442,33 +403,6 @@ bool ActivityManager::isEnteringReader() const { return pendingActivity && pendi
 
 bool ActivityManager::currentIsReader() const { return currentActivity && currentActivity->isReaderActivity(); }
 
-bool ActivityManager::isDashboardActivity() const {
-  return std::any_of(stackActivities.begin(), stackActivities.end(),
-                     [](const auto& activity) { return activity->isDashboardActivity(); }) ||
-         currentIsDashboard();
-}
-
-bool ActivityManager::currentIsDashboard() const { return currentActivity && currentActivity->isDashboardActivity(); }
-
-bool ActivityManager::dashboardViewOpen() const {
-  const auto isView = [](const Activity* activity) { return activity && activity->name == "Dashboard"; };
-  return isView(currentActivity.get()) ||
-         std::any_of(stackActivities.begin(), stackActivities.end(),
-                     [&isView](const auto& activity) { return isView(activity.get()); });
-}
-
-unsigned long ActivityManager::deepSleepWakeInMs() const {
-  unsigned long soonest = 0;
-  const auto consider = [&soonest](const Activity* activity) {
-    if (!activity) return;
-    const unsigned long ms = activity->deepSleepWakeInMs();
-    if (ms > 0 && (soonest == 0 || ms < soonest)) soonest = ms;
-  };
-  consider(currentActivity.get());
-  for (const auto& activity : stackActivities) consider(activity.get());
-  return soonest;
-}
-
 unsigned long ActivityManager::idleWakeInMs() const { return currentActivity ? currentActivity->idleWakeInMs() : 0; }
 
 bool ActivityManager::handleForcedRefresh() { return currentActivity && currentActivity->handleForcedRefresh(); }
@@ -480,8 +414,8 @@ void ActivityManager::openPowerMenu() {
   // The handler runs on the pop, before the returned-to activity repaints, so a
   // forced refresh scheduled here lands on that repaint (the reader turns it
   // into a full-refresh page render; the others repaint as a screen change).
-  // The menu covers the whole screen, and a DU over a clean screen (Home,
-  // Dashboard, Games) leaves its shadow, so it opens with a clearing refresh.
+  // The menu covers the whole screen, and a DU over a clean screen (Home)
+  // leaves its shadow, so it opens with a clearing refresh.
   // The mostly white menu leaves none, so Back repaints with the usual DU.
   currentActivity->startActivityForResult(
       std::make_unique<PowerMenuActivity>(renderer, mappedInput, PowerMenuActivity::Mode::POWER_MENU,
