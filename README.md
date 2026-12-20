@@ -271,7 +271,7 @@ e-Minimal is built on the work of these projects. Each project uses the MIT lice
 - [CrossPoint Reader](https://github.com/crosspoint-reader/crosspoint-reader): the reading engine, the user
   interface and the web tools. e-Minimal started as a fork of the CrossPoint `develop` branch.
 - FreeInk SDK: board profiles, display drivers, input and power. The `freeink-sdk/` submodule is a fork of it
-  ([SaiduthE/freeink-sdk](https://github.com/SaiduthE/freeink-sdk)). Its own `NOTICE` names the original
+  ([e-minimal/freeink-sdk](https://github.com/e-minimal/freeink-sdk)). Its own `NOTICE` names the original
   authors.
 
 If a problem is not specific to e-Minimal (for example EPUB layout or fonts), report it to CrossPoint.

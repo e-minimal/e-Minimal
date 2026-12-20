@@ -1,4 +1,4 @@
 [submodule "freeink-sdk"]
 	path = freeink-sdk
-	url = https://github.com/SaiduthE/freeink-sdk.git
+	url = https://github.com/e-minimal/freeink-sdk.git
 	branch = eminimal-7in8

@@ -10,7 +10,7 @@ Contributions are welcome: bug reports, fixes, documentation.
   [CrossPoint Reader](https://github.com/crosspoint-reader/crosspoint-reader) first. The fix then reaches
   more devices, and this fork picks it up from upstream.
 - **Display or board driver**: the code lives in the `freeink-sdk` submodule
-  ([SaiduthE/freeink-sdk](https://github.com/SaiduthE/freeink-sdk), branch `eminimal-7in8`). Open the pull
+  ([e-minimal/freeink-sdk](https://github.com/e-minimal/freeink-sdk), branch `eminimal-7in8`). Open the pull
   request there, then a second one here that moves the submodule pointer.
 
 ## Getting set up
