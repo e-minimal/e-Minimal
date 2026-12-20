@@ -1,7 +1,7 @@
 blank_issues_enabled: true
 contact_links:
   - name: README
-    url: https://github.com/SaiduthE/e-Minimal/blob/master/README.md
+    url: https://github.com/e-minimal/e-Minimal/blob/master/README.md
     about: Hardware, install, build and use of the device. Read this before you ask a question.
   - name: General reader behaviour (EPUB, fonts, library)
     url: https://github.com/crosspoint-reader/crosspoint-reader
