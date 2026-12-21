@@ -22,7 +22,8 @@ Contributions are welcome: bug reports, fixes, documentation.
 
 ## Making a change
 
-1. Fork the repository and branch from `master`.
+1. Fork the repository and branch from `dev`. Open your pull request against `dev`. The `master` branch holds
+   the released firmware.
 2. Keep a pull request to one topic. Small pull requests are reviewed faster.
 3. Build the target and run the unit tests:
 

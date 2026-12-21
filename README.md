@@ -145,8 +145,10 @@ The build makes these files from sources. Do not edit them:
 | `eminimal` | 16 MB | Two slots for the app. One slot is active, the other slot receives an update. | `partitions_eminimal.csv` |
 | `eminimal_8mb` | 8 MB | One slot for the app. | `partitions_eminimal_8mb.csv` |
 
-The release files come from the `release-eminimal.yml` workflow. Push a tag `eminimal-v<version>` to make a draft
-release. The version must agree with `[eminimal] version` in `platformio.ini`.
+The release files come from the `release-eminimal.yml` workflow. Development is done on the `dev` branch. To make
+a release, set `[eminimal] version` in `platformio.ini` to the new version and merge `dev` into `master`. The
+workflow then builds the files and publishes the release with the tag `eminimal-v<version>`. A push to `master`
+that does not change the version makes no release.
 
 ## Use the device
 
